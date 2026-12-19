@@ -1,14 +1,25 @@
 class Solution {
     public void reverseString(char[] s) {
-       int start = 0 ;
-       int end = s.length-1;
-       while(start<end){
-            char temp = s[start];
-            s[start] = s[end];
-            s[end] = temp;
+        //using recursion
+        int start = 0;
+        int end = s.length-1;
+        
+        check(s,start,end);
+    }
+
+    public void check(char[] s , int start , int end){
+       
+        if(start >= end){
+            return;
+        }
+
+
+        char temp = s[start];
+        s[start] = s[end];
+        s[end] = temp;
         start++;
         end--;
-       }
+        check(s,start ,end);
     }
 }
 
