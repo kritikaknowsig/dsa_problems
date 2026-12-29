@@ -1,16 +1,21 @@
 class Solution {
-    // using recursion
+
   public int search(int arr[], int x) {
-    return check(arr, x, 0);
+    // using recursion
+    return solve(arr, x, 0);
   }
-  public static int check(int[] arr, int x, int i) {
-    if (i == arr.length) {
+
+  public int solve(int[] arr, int x, int index) {
+      
+    if (index == arr.length) { // base case
       return -1;
     }
-    if (arr[i] == x) {
-      return i;
+    
+    if (arr[index] == x) {
+      return index;
     }
-    return check(arr, x, i + 1);
+
+    return solve(arr , x , index+1);
   }
 }
 
